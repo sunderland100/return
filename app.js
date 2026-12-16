@@ -1,74 +1,51 @@
-// Return of the Light · V1
-// Dates are local midnight in the visitor's device timezone.
-// Edit the ISO date strings below if you want a different target time.
+// RETURN OF THE LIGHT · V2
+// Both dates are fixed UTC instants, so all devices count to the same moment.
 const EVENTS = {
   solstice: {
-    title: 'Winter Solstice',
+    title: 'Solstice',
     kicker: 'THE LONGEST NIGHT',
-    dateLabel: '21 December 2026',
+    date: '21 December 2026 · 20:50 GMT',
     target: '2026-12-21T20:50:07Z',
-    message: 'The turning is near.'
+    message: 'The turning point.'
   },
   return: {
-    title: 'The Return',
+    title: 'Return',
     kicker: 'THE LIGHT RETURNS',
-    dateLabel: '1 February 2027',
+    date: '1 February 2027 · midnight',
     target: '2027-02-01T00:00:00Z',
     message: 'A little more light, every day.'
   }
 };
-
-const tabs = [...document.querySelectorAll('.tab')];
-const title = document.getElementById('event-title');
-const kicker = document.getElementById('event-kicker');
-const dateLabel = document.getElementById('event-date');
-const daysEl = document.getElementById('days');
-const hoursEl = document.getElementById('hours');
-const minutesEl = document.getElementById('minutes');
-const secondsEl = document.getElementById('seconds');
-const messageEl = document.getElementById('message');
+const $ = id => document.getElementById(id);
 let selected = 'solstice';
-
-function selectEvent(name) {
+function choose(name) {
   selected = name;
   const event = EVENTS[name];
-  title.textContent = event.title;
-  kicker.textContent = event.kicker;
-  dateLabel.textContent = event.dateLabel;
-  messageEl.textContent = event.message;
-  tabs.forEach(tab => {
-    const active = tab.dataset.target === name;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-pressed', String(active));
+  $('event-title').textContent = event.title;
+  $('event-kicker').textContent = event.kicker;
+  $('event-date').textContent = event.date;
+  $('message').textContent = event.message;
+  document.querySelectorAll('.tab').forEach(button => {
+    const active = button.dataset.choice === name;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
-  update();
+  tick();
 }
-
-function update() {
-  const remaining = new Date(EVENTS[selected].target).getTime() - Date.now();
-  if (remaining <= 0) {
-    daysEl.textContent = '000';
-    hoursEl.textContent = '00';
-    minutesEl.textContent = '00';
-    secondsEl.textContent = '00';
-    messageEl.textContent = selected === 'solstice' ? 'The turning has come.' : 'The light is returning.';
-    return;
-  }
-  const totalSeconds = Math.floor(remaining / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  daysEl.textContent = String(days).padStart(3, '0');
-  hoursEl.textContent = String(hours).padStart(2, '0');
-  minutesEl.textContent = String(minutes).padStart(2, '0');
-  secondsEl.textContent = String(seconds).padStart(2, '0');
+function tick() {
+  const event = EVENTS[selected];
+  const remaining = Math.max(0, new Date(event.target).getTime() - Date.now());
+  const total = Math.floor(remaining / 1000);
+  $('days').textContent = String(Math.floor(total / 86400)).padStart(2, '0');
+  $('hours').textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, '0');
+  $('minutes').textContent = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+  $('seconds').textContent = String(total % 60).padStart(2, '0');
+  if (remaining === 0) $('message').textContent = nameMessage();
 }
-tabs.forEach(tab => tab.addEventListener('click', () => selectEvent(tab.dataset.target)));
-selectEvent('solstice');
-setInterval(update, 1000);
-
-// Register the service worker so the app can be installed and used offline.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+function nameMessage() {
+  return selected === 'solstice' ? 'The turning has come.' : 'The light is returning.';
 }
+document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => choose(button.dataset.choice)));
+choose('solstice');
+setInterval(tick, 1000);
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
