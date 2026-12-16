@@ -1,0 +1,13 @@
+{
+  "name": "Return of the Light",
+  "short_name": "Return",
+  "description": "Two quiet countdowns marking the turning of the year.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10151b",
+  "theme_color": "#10151b",
+  "icons": [
+    { "src": "icons/sun.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

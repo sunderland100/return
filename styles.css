@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  color-scheme: dark;
+  --night: #10151b;
+  --panel: #171f27;
+  --gold: #d7b875;
+  --soft-gold: #f0dba7;
+  --muted: #9ba3a8;
+  --line: rgba(215,184,117,.22);
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--night); }
+body {
+  margin: 0; min-height: 100vh; color: #f5f0e5;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(193,145,72,.14), transparent 36rem),
+    linear-gradient(155deg, #17212a 0%, #10151b 58%, #0c1117 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+button { font: inherit; }
+.app-shell {
+  width: min(100% - 36px, 680px); min-height: 100svh; margin: auto;
+  display: flex; flex-direction: column; align-items: center;
+  padding: max(34px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
+}
+.top { text-align: center; }
+.sun-mark {
+  width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%;
+  border: 1px solid rgba(240,219,167,.58); position: relative;
+  display: grid; place-items: center;
+  box-shadow: 0 0 35px rgba(215,184,117,.16), inset 0 0 22px rgba(215,184,117,.08);
+}
+.sun-mark::before, .sun-mark::after {
+  content: ""; position: absolute; inset: 8px; border: 1px solid rgba(240,219,167,.35); border-radius: 50%;
+}
+.sun-mark::after { inset: -7px; border-color: rgba(240,219,167,.15); }
+.sun-mark span { width: 20px; height: 20px; border-radius: 50%; background: var(--soft-gold); box-shadow: 0 0 22px rgba(240,219,167,.8); }
+.eyebrow, .event-kicker, footer span { letter-spacing: .22em; font-size: .62rem; color: var(--gold); }
+.eyebrow { margin: 0 0 8px; }
+h1 { margin: 0; font: 300 clamp(2.5rem, 9vw, 4rem)/.95 'Cormorant Garamond', serif; letter-spacing: .025em; }
+h1 i { font-weight: 300; color: var(--soft-gold); }
+.intro { color: var(--muted); font-size: .82rem; letter-spacing: .04em; margin: 14px 0 28px; }
+.switcher { display: flex; gap: 8px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(5,10,14,.3); }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 10px 23px; border-radius: 999px; cursor: pointer; font-size: .78rem; letter-spacing: .08em; transition: .25s ease; }
+.tab.active { background: linear-gradient(135deg, #d9bd81, #a9854d); color: #17191b; box-shadow: 0 3px 18px rgba(215,184,117,.18); }
+.countdown-card {
+  width: 100%; position: relative; overflow: hidden; text-align: center;
+  margin: 28px 0 22px; padding: clamp(30px, 8vw, 54px) 18px 38px;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: linear-gradient(145deg, rgba(30,42,51,.94), rgba(17,24,31,.96));
+  box-shadow: 0 22px 70px rgba(0,0,0,.22);
+}
+.card-glow { position: absolute; width: 240px; height: 150px; border-radius: 50%; background: rgba(211,168,91,.09); filter: blur(55px); top: -100px; left: calc(50% - 120px); pointer-events: none; }
+.event-kicker { margin: 0 0 9px; position: relative; }
+h2 { margin: 0; font: 400 clamp(2rem, 7vw, 3rem)/1.05 'Cormorant Garamond', serif; color: #f1e8d5; position: relative; }
+.event-date { color: var(--muted); font-size: .8rem; margin: 12px 0 26px; letter-spacing: .08em; }
+.count { display: flex; justify-content: center; align-items: baseline; gap: 12px; }
+.number { font: 300 clamp(5rem, 23vw, 9rem)/.85 'Cormorant Garamond', serif; color: var(--soft-gold); font-variant-numeric: tabular-nums; text-shadow: 0 0 35px rgba(215,184,117,.12); }
+.unit { color: var(--muted); text-transform: uppercase; letter-spacing: .18em; font-size: .66rem; }
+.time-row { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 22px; }
+.time-row div { display: flex; flex-direction: column; gap: 5px; min-width: 40px; }
+.time-row strong { font: 400 1.35rem 'Cormorant Garamond', serif; color: #e6d4ad; font-variant-numeric: tabular-nums; }
+.time-row span { font-size: .55rem; color: var(--muted); text-transform: uppercase; letter-spacing: .13em; }
+.colon { color: rgba(215,184,117,.45); font-weight: 300; transform: translateY(-7px); }
+.message { color: #c9b991; font: italic 1.15rem 'Cormorant Garamond', serif; margin: 30px 0 0; }
+footer { margin-top: auto; text-align: center; padding-top: 18px; }
+footer p { color: #aeb2b1; font: italic 1rem 'Cormorant Garamond', serif; margin: 0 0 12px; }
+footer span { font-size: .52rem; color: #68747a; }
+@media (min-width: 700px) { .app-shell { padding-top: 55px; } .countdown-card { margin-top: 34px; } }
+@media (max-height: 740px) { .app-shell { padding-top: 22px; } .sun-mark { width: 46px; height: 46px; margin-bottom: 12px; } .intro { margin-bottom: 18px; } .countdown-card { margin-top: 18px; padding-top: 25px; padding-bottom: 26px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
