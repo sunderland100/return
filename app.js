@@ -1,4 +1,4 @@
-// RETURN OF THE LIGHT · V2
+// RETURN OF THE LIGHT · V3
 // Both dates are fixed UTC instants, so all devices count to the same moment.
 const EVENTS = {
   solstice: {
@@ -17,9 +17,15 @@ const EVENTS = {
   }
 };
 const $ = id => document.getElementById(id);
-let selected = 'solstice';
+let selected = null;
+const scene = document.querySelector('.scene');
+const panel = document.querySelector('.countdown-panel');
+const home = document.querySelector('.home-button');
 function choose(name) {
   selected = name;
+  scene.dataset.view = name;
+  panel.hidden = false;
+  home.hidden = false;
   const event = EVENTS[name];
   $('event-title').textContent = event.title;
   $('event-kicker').textContent = event.kicker;
@@ -27,12 +33,14 @@ function choose(name) {
   $('message').textContent = event.message;
   document.querySelectorAll('.tab').forEach(button => {
     const active = button.dataset.choice === name;
+    button.hidden = active;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
   tick();
 }
 function tick() {
+  if (!selected) return;
   const event = EVENTS[selected];
   const remaining = Math.max(0, new Date(event.target).getTime() - Date.now());
   const total = Math.floor(remaining / 1000);
@@ -46,6 +54,6 @@ function nameMessage() {
   return selected === 'solstice' ? 'The turning has come.' : 'The light is returning.';
 }
 document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => choose(button.dataset.choice)));
-choose('solstice');
+home.addEventListener('click', () => { selected = null; scene.dataset.view = 'home'; panel.hidden = true; home.hidden = true; document.querySelectorAll('.tab').forEach(b => { b.hidden = false; b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); });
 setInterval(tick, 1000);
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));

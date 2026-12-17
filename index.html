@@ -8,10 +8,11 @@
 <title>Return of the Light</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/sun.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="scene">
+<main class="scene" data-view="home">
   <div class="shade"></div>
   <header class="masthead">
     <div class="solar-emblem" aria-hidden="true"><span></span></div>
@@ -22,11 +23,12 @@
   </header>
 
   <nav class="switcher" aria-label="Choose a countdown">
-    <button class="tab active" type="button" data-choice="solstice" aria-pressed="true">Solstice</button>
+    <button class="tab" type="button" data-choice="solstice" aria-pressed="false">Solstice</button>
     <button class="tab" type="button" data-choice="return" aria-pressed="false">Return</button>
   </nav>
 
-  <section class="countdown-panel" aria-live="polite">
+  <img class="triskele" src="icons/triskele.svg" alt="" >
+  <section hidden class="countdown-panel" aria-live="polite">
     <p class="event-label" id="event-kicker">THE LONGEST NIGHT</p>
     <h2 id="event-title">Solstice</h2>
     <p class="date" id="event-date">21 December 2026 · 20:50 GMT</p>
@@ -43,6 +45,7 @@
     </div>
     <p class="whisper" id="message">The turning point.</p>
   </section>
+  <button type="button" class="home-button" hidden>Home</button>
 
   <footer>
     <div class="footer-star">✧</div>

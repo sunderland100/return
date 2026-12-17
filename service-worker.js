@@ -1,5 +1,5 @@
-const CACHE = 'return-of-the-light-v2';
-const FILES = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/sun.svg','./assets/return-landscape.png'];
+const CACHE = 'return-of-the-light-v3';
+const FILES = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/sun.svg','./icons/triskele.svg','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./assets/solstice.jpg','./assets/return.jpg','./assets/return-landscape.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
 self.addEventListener('fetch', event => {
